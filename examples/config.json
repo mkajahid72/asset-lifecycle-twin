@@ -1,0 +1,66 @@
+{
+  "note": "SYNTHETIC, ILLUSTRATIVE PARAMETERS ONLY. Transition probabilities, costs and treatments are invented to demonstrate the tool; they are not calibrated to any real network or inspection data.",
+  "discount_rate": 0.04,
+  "horizon_years": 20,
+  "annual_budget": 2000000,
+  "worst_first_min_state": 4,
+  "asset_types": {
+    "pavement": {
+      "unit": "m2",
+      "transition_matrix": [
+        [0.80, 0.20, 0.00, 0.00, 0.00],
+        [0.00, 0.78, 0.22, 0.00, 0.00],
+        [0.00, 0.00, 0.75, 0.25, 0.00],
+        [0.00, 0.00, 0.00, 0.70, 0.30],
+        [0.00, 0.00, 0.00, 0.00, 1.00]
+      ],
+      "agency_cost_per_unit": [0.2, 0.4, 0.9, 1.8, 3.5],
+      "user_cost_per_unit": [0.0, 0.3, 1.0, 2.5, 6.0],
+      "terminal_cost_fraction": [0.0, 0.1, 0.3, 0.6, 1.0],
+      "treatments": [
+        {"name": "preventive", "unit_cost": 6.0, "applicable_states": [2, 3], "state_improvement": 1},
+        {"name": "rehabilitation", "unit_cost": 28.0, "applicable_states": [3, 4], "resulting_state": 1},
+        {"name": "reconstruction", "cost_fraction": 1.0, "applicable_states": [4, 5], "resulting_state": 1}
+      ],
+      "threshold_policy": {"4": "rehabilitation", "5": "reconstruction"}
+    },
+    "bridge": {
+      "unit": "m2 deck",
+      "transition_matrix": [
+        [0.92, 0.08, 0.00, 0.00, 0.00],
+        [0.00, 0.90, 0.10, 0.00, 0.00],
+        [0.00, 0.00, 0.88, 0.12, 0.00],
+        [0.00, 0.00, 0.00, 0.85, 0.15],
+        [0.00, 0.00, 0.00, 0.00, 1.00]
+      ],
+      "agency_cost_per_unit": [2.0, 4.0, 9.0, 20.0, 40.0],
+      "user_cost_per_unit": [0.0, 2.0, 8.0, 25.0, 80.0],
+      "terminal_cost_fraction": [0.0, 0.1, 0.3, 0.6, 1.0],
+      "treatments": [
+        {"name": "preventive", "unit_cost": 60.0, "applicable_states": [2, 3], "state_improvement": 1},
+        {"name": "rehabilitation", "cost_fraction": 0.35, "applicable_states": [3, 4], "resulting_state": 2},
+        {"name": "replacement", "cost_fraction": 1.0, "applicable_states": [4, 5], "resulting_state": 1}
+      ],
+      "threshold_policy": {"4": "rehabilitation", "5": "replacement"}
+    },
+    "water_main": {
+      "unit": "m",
+      "transition_matrix": [
+        [0.90, 0.10, 0.00, 0.00, 0.00],
+        [0.00, 0.88, 0.12, 0.00, 0.00],
+        [0.00, 0.00, 0.85, 0.15, 0.00],
+        [0.00, 0.00, 0.00, 0.80, 0.20],
+        [0.00, 0.00, 0.00, 0.00, 1.00]
+      ],
+      "agency_cost_per_unit": [0.5, 1.0, 2.5, 6.0, 15.0],
+      "user_cost_per_unit": [0.0, 0.5, 2.0, 8.0, 30.0],
+      "terminal_cost_fraction": [0.0, 0.1, 0.3, 0.6, 1.0],
+      "treatments": [
+        {"name": "preventive", "unit_cost": 15.0, "applicable_states": [2, 3], "state_improvement": 1},
+        {"name": "relining", "unit_cost": 120.0, "applicable_states": [3, 4], "resulting_state": 2},
+        {"name": "replacement", "cost_fraction": 1.0, "applicable_states": [4, 5], "resulting_state": 1}
+      ],
+      "threshold_policy": {"4": "relining", "5": "replacement"}
+    }
+  }
+}

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "asset-lifecycle-twin: asset register with condition forecasting and lifecycle-cost planning for infrastructure assets"
+abstract: "A lightweight asset register with Markov-chain condition forecasting, expected remaining service life, transition-matrix estimation from inspection records, lifecycle-cost comparison of maintenance policies, dynamic-programming optimisation and budget-constrained work programming."
+authors:
+  - family-names: "Jahid"
+    given-names: "MKA Shahinoor Rahman"
+version: "0.1.0"
+date-released: "2026-12-29"
+license: MIT
+keywords:
+  - infrastructure asset management
+  - Markov deterioration model
+  - lifecycle cost analysis
+  - dynamic programming
+  - maintenance planning
