@@ -38,6 +38,10 @@ It is a **planning model**. It is *not* a BIM or IoT integration: it does not
 read BIM models, sensor feeds or geometry, and the "twin" is a condition state
 per asset that the user updates from inspections.
 
+Related work by the author: *"Artificial Intelligence and Digital Twins in
+Smart Real Estate Asset Management: A Framework for Sustainable Urban
+Development"* (American Journal of Data Science and Analytics, 2026).
+
 ## What it computes
 
 Condition is recorded on a five-state scale: 1 = as new, 2 = good, 3 = fair,
